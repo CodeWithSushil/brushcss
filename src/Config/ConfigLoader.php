@@ -11,7 +11,7 @@ final class ConfigLoader
      */
     public static function load(?string $path = null, bool $fresh = false): array
     {
-        if (self::$cache !== null && !$fresh) {
+        if (self::$cache !== null && ! $fresh) {
             return self::$cache;
         }
 
@@ -33,8 +33,8 @@ final class ConfigLoader
     {
         // priority order
         $candidates = [
-            getcwd() . '/brush.config.php',
-            getcwd() . '/brushcss.config.php',
+            getcwd().'/brush.config.php',
+            getcwd().'/brushcss.config.php',
         ];
 
         foreach ($candidates as $file) {
@@ -52,13 +52,13 @@ final class ConfigLoader
     // -----------------------------------------
     private static function loadFile(string $path): array
     {
-        if (!$path || !is_file($path)) {
+        if (! $path || ! is_file($path)) {
             return [];
         }
 
         $config = require $path;
 
-        if (!is_array($config)) {
+        if (! is_array($config)) {
             throw new \RuntimeException("Config file must return array: {$path}");
         }
 
@@ -71,7 +71,7 @@ final class ConfigLoader
     private static function defaults(): array
     {
         return [
-            'input'  => 'resources/css/main.css',
+            'input' => 'resources/css/main.css',
             'output' => 'public/style.css',
 
             'scan' => ['resources/views'],
@@ -122,12 +122,12 @@ final class ConfigLoader
         $cwd = getcwd();
 
         // normalize input/output
-        $config['input']  = self::absPath($config['input'], $cwd);
+        $config['input'] = self::absPath($config['input'], $cwd);
         $config['output'] = self::absPath($config['output'], $cwd);
 
         // normalize scan paths
         $config['scan'] = array_map(
-            fn($p) => self::absPath($p, $cwd),
+            fn ($p) => self::absPath($p, $cwd),
             (array) $config['scan']
         );
 
@@ -140,7 +140,7 @@ final class ConfigLoader
             return $path; // already absolute
         }
 
-        return rtrim($cwd, '/') . '/' . ltrim($path, '/');
+        return rtrim($cwd, '/').'/'.ltrim($path, '/');
     }
 
     // -----------------------------------------
@@ -148,24 +148,24 @@ final class ConfigLoader
     // -----------------------------------------
     private static function validate(array $config): void
     {
-        if (!is_string($config['input'])) {
+        if (! is_string($config['input'])) {
             throw new \InvalidArgumentException("Config 'input' must be string");
         }
 
-        if (!is_string($config['output'])) {
+        if (! is_string($config['output'])) {
             throw new \InvalidArgumentException("Config 'output' must be string");
         }
 
-        if (!is_array($config['scan'])) {
+        if (! is_array($config['scan'])) {
             throw new \InvalidArgumentException("Config 'scan' must be array");
         }
 
-        if (!isset($config['theme']['spacing'])) {
-            throw new \InvalidArgumentException("theme.spacing missing");
+        if (! isset($config['theme']['spacing'])) {
+            throw new \InvalidArgumentException('theme.spacing missing');
         }
 
-        if (!is_array($config['theme']['spacing'])) {
-            throw new \InvalidArgumentException("theme.spacing must be array");
+        if (! is_array($config['theme']['spacing'])) {
+            throw new \InvalidArgumentException('theme.spacing must be array');
         }
     }
 
@@ -175,6 +175,7 @@ final class ConfigLoader
     public static function reload(?string $path = null): array
     {
         self::$cache = null;
+
         return self::load($path, true);
     }
 }

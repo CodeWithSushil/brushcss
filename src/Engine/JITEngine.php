@@ -3,9 +3,9 @@
 namespace BrushCSS\Engine;
 
 use BrushCSS\Config\ConfigLoader;
-use BrushCSS\Scanner\Scanner;
-use BrushCSS\Resolver\Resolver;
 use BrushCSS\Generator\Generator;
+use BrushCSS\Resolver\Resolver;
+use BrushCSS\Scanner\Scanner;
 use BrushCSS\Writer\Writer;
 
 class JITEngine
@@ -14,10 +14,10 @@ class JITEngine
     {
         $config = ConfigLoader::load();
 
-        $scanner = new Scanner();
-        $resolver = new Resolver();
-        $generator = new Generator();
-        $writer = new Writer();
+        $scanner = new Scanner;
+        $resolver = new Resolver;
+        $generator = new Generator;
+        $writer = new Writer;
 
         $classes = $scanner->scan($config['scan']);
 
@@ -25,7 +25,9 @@ class JITEngine
 
         foreach ($classes as $c) {
             $n = $resolver->resolve($c, $config);
-            if ($n) $nodes[] = $n;
+            if ($n) {
+                $nodes[] = $n;
+            }
         }
 
         $css = $generator->generate($nodes);

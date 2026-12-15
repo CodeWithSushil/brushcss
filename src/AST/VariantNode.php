@@ -1,4 +1,5 @@
 <?php
+
 namespace BrushCSS\AST;
 
 class VariantNode implements Node
@@ -14,7 +15,7 @@ class VariantNode implements Node
         return match ($this->variant) {
             'hover' => $this->pseudo(':hover'),
             'focus' => $this->pseudo(':focus'),
-            'md' => "@media (min-width: {$this->config['theme']['breakpoints']['md']}){" . $this->child->toCss() . "}",
+            'md' => "@media (min-width: {$this->config['theme']['breakpoints']['md']}){".$this->child->toCss().'}',
             default => $this->child->toCss()
         };
     }
@@ -23,10 +24,11 @@ class VariantNode implements Node
     {
         if ($this->child instanceof RuleNode) {
             return (new RuleNode(
-                $this->child->selector . $pseudo,
+                $this->child->selector.$pseudo,
                 $this->child->rules
             ))->toCss();
         }
+
         return $this->child->toCss();
     }
 }

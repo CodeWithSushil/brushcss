@@ -2,8 +2,6 @@
 
 namespace BrushCSS\JIT;
 
-use BrushCSS\Core\CSSRule;
-
 final class JITEngine
 {
     public function __construct(

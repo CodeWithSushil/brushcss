@@ -15,6 +15,7 @@ class RuleNode implements Node
         foreach ($this->rules as $k => $v) {
             $body .= "$k:$v;";
         }
+
         return "{$this->selector}{{$body}}";
     }
 }

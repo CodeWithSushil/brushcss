@@ -9,8 +9,8 @@ class Resolver
 {
     private const MAP = [
         'p' => ['padding'],
-        'px' => ['padding-left','padding-right'],
-        'py' => ['padding-top','padding-bottom'],
+        'px' => ['padding-left', 'padding-right'],
+        'py' => ['padding-top', 'padding-bottom'],
         'm' => ['margin'],
     ];
 
@@ -20,7 +20,9 @@ class Resolver
 
         $node = $this->base($base, $config);
 
-        if (!$node) return null;
+        if (! $node) {
+            return null;
+        }
 
         foreach (array_reverse($variants) as $v) {
             $node = new VariantNode($v, $node, $config);
@@ -33,6 +35,7 @@ class Resolver
     {
         $parts = explode(':', $class);
         $base = array_pop($parts);
+
         return [$parts, $base];
     }
 
@@ -44,7 +47,9 @@ class Resolver
 
             $value = $this->value($key, $config);
 
-            if (!$value) return null;
+            if (! $value) {
+                return null;
+            }
 
             $rules = [];
             foreach (self::MAP[$prefix] as $prop) {
@@ -57,10 +62,12 @@ class Resolver
         if (preg_match('/bg-(\w+)-(\d+)/', $class, $m)) {
             $val = $config['theme']['colors'][$m[1]][$m[2]] ?? null;
 
-            if (!$val) return null;
+            if (! $val) {
+                return null;
+            }
 
             return new RuleNode($this->escape($class), [
-                'background-color' => $val
+                'background-color' => $val,
             ]);
         }
 
@@ -78,6 +85,6 @@ class Resolver
 
     private function escape(string $class)
     {
-        return '.' . preg_replace('/([^a-zA-Z0-9_-])/', '\\\\$1', $class);
+        return '.'.preg_replace('/([^a-zA-Z0-9_-])/', '\\\\$1', $class);
     }
 }

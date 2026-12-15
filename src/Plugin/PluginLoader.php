@@ -11,7 +11,7 @@ final class PluginLoader
     {
         foreach ($plugins as $plugin) {
             if (class_exists($plugin)) {
-                $instance = new $plugin();
+                $instance = new $plugin;
 
                 if ($instance instanceof BrushPlugin) {
                     $instance->register($context);

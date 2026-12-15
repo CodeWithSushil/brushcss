@@ -11,7 +11,7 @@ final class CSSRule
 
     public function toCss(): string
     {
-        $out = "";
+        $out = '';
 
         foreach ($this->declarations as $k => $v) {
             $out .= "{$k}: {$v};";

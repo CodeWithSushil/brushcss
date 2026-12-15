@@ -2,15 +2,16 @@
 
 namespace BrushCSS\CLI\Commands;
 
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
 use BrushCSS\Engine\JITEngine;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\OutputInterface;
 
 class BuildCommand extends Command
 {
     protected static $defaultName = 'build';
+
     protected static $defaultDescription = 'Build CSS using BrushCSS JIT engine';
 
     protected function configure(): void
@@ -60,15 +61,15 @@ class BuildCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $config = [
-            'input'   => $input->getOption('input'),
-            'output'  => $input->getOption('output'),
-            'scan'    => $input->getOption('scan'),
-            'watch'   => $input->getOption('watch'),
-            'minify'  => $input->getOption('minify'),
-            'debug'   => $input->getOption('debug'),
+            'input' => $input->getOption('input'),
+            'output' => $input->getOption('output'),
+            'scan' => $input->getOption('scan'),
+            'watch' => $input->getOption('watch'),
+            'minify' => $input->getOption('minify'),
+            'debug' => $input->getOption('debug'),
         ];
 
-        $engine = new JITEngine();
+        $engine = new JITEngine;
 
         try {
             if ($config['watch']) {
@@ -80,7 +81,7 @@ class BuildCommand extends Command
             return Command::SUCCESS;
 
         } catch (\Throwable $e) {
-            $output->writeln('<error>[BrushCSS Error]</error> ' . $e->getMessage());
+            $output->writeln('<error>[BrushCSS Error]</error> '.$e->getMessage());
 
             if ($config['debug']) {
                 $output->writeln($e->getTraceAsString());
@@ -145,18 +146,24 @@ class BuildCommand extends Command
 
         // scanned files
         foreach ($config['scan'] as $path) {
-            if (!is_dir($path)) continue;
+            if (! is_dir($path)) {
+                continue;
+            }
 
             $iterator = new \RecursiveIteratorIterator(
                 new \RecursiveDirectoryIterator($path)
             );
 
             foreach ($iterator as $file) {
-                if (!$file->isFile()) continue;
+                if (! $file->isFile()) {
+                    continue;
+                }
 
                 $ext = pathinfo($file, PATHINFO_EXTENSION);
 
-                if (!in_array($ext, ['php', 'html'])) continue;
+                if (! in_array($ext, ['php', 'html'])) {
+                    continue;
+                }
 
                 $data .= file_get_contents($file->getPathname());
             }

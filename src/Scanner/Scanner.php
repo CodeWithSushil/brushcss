@@ -8,7 +8,7 @@ class Scanner
 {
     public function scan(array $paths): array
     {
-        $finder = new Finder();
+        $finder = new Finder;
         $finder->files()->in($paths);
 
         $classes = [];

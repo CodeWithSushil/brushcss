@@ -6,9 +6,9 @@ class Writer
 {
     public function write(string $path, string $css)
     {
-        $full = getcwd() . '/' . $path;
+        $full = getcwd().'/'.$path;
 
-        if (!is_dir(dirname($full))) {
+        if (! is_dir(dirname($full))) {
             mkdir(dirname($full), 0777, true);
         }
 

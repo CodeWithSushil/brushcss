@@ -2,9 +2,9 @@
 
 namespace BrushCSS\CLI;
 
-use Symfony\Component\Console\Application as SymfonyApplication;
 use BrushCSS\CLI\Commands\BuildCommand;
 use BrushCSS\Config\ConfigLoader;
+use Symfony\Component\Console\Application as SymfonyApplication;
 
 final class Application extends SymfonyApplication
 {
@@ -42,6 +42,6 @@ final class Application extends SymfonyApplication
     // -----------------------------
     private function registerCommands(): void
     {
-        $this->addCommand(new BuildCommand());
+        $this->addCommand(new BuildCommand);
     }
 }

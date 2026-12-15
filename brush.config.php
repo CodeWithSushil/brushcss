@@ -5,7 +5,7 @@ return [
     'output' => 'public/style.css',
 
     'scan' => [
-        'resources/views'
+        'resources/views',
     ],
 
     'theme' => [
@@ -18,17 +18,17 @@ return [
         ],
         'colors' => [
             'red' => [
-                '500' => '#ef4444'
+                '500' => '#ef4444',
             ],
             'blue' => [
-                '500' => '#3b82f6'
-            ]
+                '500' => '#3b82f6',
+            ],
         ],
         'breakpoints' => [
             'md' => '768px',
-            'lg' => '1024px'
-        ]
+            'lg' => '1024px',
+        ],
     ],
 
-    'minify' => true
+    'minify' => true,
 ];
