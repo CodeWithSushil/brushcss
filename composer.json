@@ -13,8 +13,7 @@
     "require": {
         "php": "^8.4",
         "ext-json": "*",
-        "ext-mbstring": "*",
-        "symfony/cache": "^8.2"
+        "ext-mbstring": "*"
     },
     "require-dev": {
         "laravel/pint": "^1.32",
