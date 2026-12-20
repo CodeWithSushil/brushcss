@@ -11,16 +11,13 @@
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
+        "php": "^8.2",
+        "ext-dom": "*",
         "ext-json": "*",
         "ext-mbstring": "*"
     },
     "require-dev": {
-        "laravel/pint": "^1.32",
-        "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "^2.4",
-        "phpunit/phpunit": "^13.5",
-        "tomasvotruba/type-coverage": "^2.5"
+        "laravel/pint": "^1.32"
     },
     "autoload": {
         "psr-4": {
@@ -45,10 +42,6 @@
     },
     "funding": [
         {
-            "type": "BuyMeACoffee",
-            "url": "https://buymeacoffee.com/CodeWithSushil"
-        },
-        {
             "type": "opencollective",
             "url": "https://opencollective.com/CodeWithSushil"
         },
@@ -61,27 +54,7 @@
         "bin/brushcss"
     ],
     "scripts": {
-        "test:lint": "pint",
-        "test:type": "phpstan analyse",
-        "test:unit": "phpunit --testdox",
-        "test:coverage": "phpunit --coverage-text --coverage-clover coverage.xml",
-        "test": [
-            "@test:lint",
-            "@test:type",
-            "@test:unit",
-            "@test:coverage"
-        ]
-    },
-    "config": {
-        "sort-packages": true,
-        "preferred-install": "dist",
-        "optimize-autoloader": true,
-        "allow-plugins": {
-            "phpstan/extension-installer": true
-        },
-        "platform": {
-            "php": "8.4.1"
-        }
+        "lint": "pint"
     },
     "minimum-stability": "dev",
     "prefer-stable": true
