@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+composer.lock export-ignore
+/resources/ export-ignore 
+/public/ export-ignore
+/examples/ export-ignore
+
