@@ -1,0 +1,9 @@
+{
+  "name": "brushcss/brushcss",
+  "description": "A lightweight PHP CSS utility compiler and framework CSS extractor.",
+  "type": "library",
+  "license": "MIT",
+  "require": {"php": "^8.2"},
+  "autoload": {"psr-4": {"BrushCSS\\": "src/"}},
+  "bin": ["bin/brush"]
+}

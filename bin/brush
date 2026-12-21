@@ -1,0 +1,85 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+$vendorAutoload = dirname(__DIR__) . '/vendor/autoload.php';
+if (is_file($vendorAutoload)) {
+    require $vendorAutoload;
+} else {
+    spl_autoload_register(static function (string $class): void {
+        $prefix = 'BrushCSS\\';
+        if (!str_starts_with($class, $prefix)) return;
+        $relative = substr($class, strlen($prefix));
+        $file = dirname(__DIR__) . '/src/' . str_replace('\\', '/', $relative) . '.php';
+        if (is_file($file)) require $file;
+    });
+}
+
+use BrushCSS\Config\ConfigLoader;
+use BrushCSS\Runtime\Builder;
+
+$root = dirname(__DIR__);
+$args = array_slice($argv, 1);
+$configPath = $root . '/brush.config.json';
+
+if (in_array('--init', $args, true)) {
+    if (is_file($configPath)) {
+        fwrite(STDERR, "brush.config.json already exists.\n");
+        exit(1);
+    }
+    $example = dirname(__DIR__) . '/brush.config.json';
+    copy($example, $configPath);
+    echo "Created brush.config.json\n";
+    exit(0);
+}
+
+try {
+    $config = (new ConfigLoader())->load($configPath);
+    foreach ($args as $arg) {
+        if (str_starts_with($arg, '--mode=')) $config['mode'] = substr($arg, 7);
+        elseif (str_starts_with($arg, '--framework=')) {
+            $config['mode'] = 'framework';
+            $config['framework']['name'] = substr($arg, 12);
+        } elseif (str_starts_with($arg, '--input=')) {
+            $config['mode'] = 'framework';
+            $config['framework']['input'] = [substr($arg, 8)];
+        } elseif ($arg === '--production') $config['output']['minify'] = true;
+        elseif ($arg === '--no-minify') $config['output']['minify'] = false;
+        elseif ($arg === '--watch') $config['watch'] = true;
+        elseif ($arg === '--analyze') $analyze = true;
+        elseif ($arg !== '--init') throw new InvalidArgumentException("Unknown option: {$arg}");
+    }
+    $builder = new Builder();
+    do {
+        $stats = $builder->build($config, $root);
+        printf(
+            "BrushCSS build complete\nMode: %s\nContent files: %d\nClasses found: %d\nOutput size: %.2f KB\nOutput: %s\n",
+            $stats['mode'], $stats['content_files'], $stats['classes_found'],
+            $stats['bytes_written'] / 1024, $stats['output']
+        );
+        if (!empty($analyze)) {
+            printf("Bytes before minification: %d\nBytes after minification: %d\n",
+                $stats['bytes_before_minify'], $stats['bytes_written']);
+        }
+        if (empty($config['watch'])) break;
+        echo "Watching for changes (polling every 1 second). Press Ctrl+C to stop.\n";
+        $snapshot = [];
+        foreach (array_merge($config['content'] ?? [], $config['framework']['input'] ?? []) as $pattern) {
+            foreach ((new BrushCSS\Scanner\ContentScanner())->expand([$pattern], $root) as $file) {
+                $snapshot[$file] = filemtime($file) ?: 0;
+            }
+        }
+        while (true) {
+            sleep(1);
+            $changed = false;
+            foreach ($snapshot as $file => $mtime) {
+                $new = is_file($file) ? (filemtime($file) ?: 0) : -1;
+                if ($new !== $mtime) { $changed = true; $snapshot[$file] = $new; }
+            }
+            if ($changed) break;
+        }
+    } while (true);
+} catch (Throwable $e) {
+    fwrite(STDERR, "BrushCSS: {$e->getMessage()}\n");
+    exit(1);
+}

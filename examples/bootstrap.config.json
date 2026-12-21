@@ -1,0 +1,27 @@
+{
+  "mode": "framework",
+  "content": [
+    "resources/**/*.php",
+    "resources/**/*.html",
+    "resources/**/*.js"
+  ],
+  "utilities": {
+    "prefix": "",
+    "important": false
+  },
+  "framework": {
+    "name": "bootstrap",
+    "input": [
+      "vendor/bootstrap/bootstrap.sample.css"
+    ]
+  },
+  "output": {
+    "file": "public/assets/bootstrap.min.css",
+    "minify": true
+  },
+  "safelist": [
+    "show",
+    "active"
+  ],
+  "watch": false
+}

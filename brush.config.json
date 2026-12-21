@@ -1,0 +1,9 @@
+{
+  "mode": "utilities",
+  "content": ["resources/**/*.php", "resources/**/*.html", "resources/**/*.js"],
+  "utilities": {"prefix": "", "important": false},
+  "framework": {"name": "custom", "input": []},
+  "output": {"file": "public/assets/brush.min.css", "minify": true},
+  "safelist": [],
+  "watch": false
+}
