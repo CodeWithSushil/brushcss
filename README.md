@@ -92,11 +92,16 @@ This is a useful testable MVP, not a standards-complete CSS optimizer:
 
 ## Development
 
-Run syntax checks:
+Install the development tools and run the test, static-analysis, and PSR-12 formatting checks:
 
 ```bash
-find src bin -type f -name '*.php' -o -path 'bin/brush' | xargs -n1 php -l
+composer install
+composer test
+composer analyse
+composer format:check
 ```
+
+Use `composer format` to apply Laravel Pint's PSR-12 style.
 
 ## License
 

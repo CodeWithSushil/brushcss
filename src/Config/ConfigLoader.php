@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace BrushCSS\Config;
@@ -7,6 +8,7 @@ use RuntimeException;
 
 final class ConfigLoader
 {
+    /** @return array<string, mixed> */
     public function load(string $path): array
     {
         if (!is_file($path) || !is_readable($path)) {
