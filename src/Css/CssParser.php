@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace BrushCSS\Css;
@@ -19,26 +20,57 @@ final class CssParser
         $i = 0;
         while ($i < $n) {
             $this->skipSpaceComments($css, $i);
-            if ($i >= $n) break;
+            if ($i >= $n) {
+                break;
+            }
             $start = $i;
-            $quote = null; $paren = 0; $bracket = 0; $open = null; $semi = null;
+            $quote = null;
+            $paren = 0;
+            $bracket = 0;
+            $open = null;
+            $semi = null;
             while ($i < $n) {
                 $c = $css[$i];
                 if ($quote !== null) {
-                    if ($c === '\\\\') { $i += 2; continue; }
-                    if ($c === $quote) $quote = null;
-                    $i++; continue;
+                    if ($c === '\\\\') {
+                        $i += 2;
+                        continue;
+                    }
+                    if ($c === $quote) {
+                        $quote = null;
+                    }
+                    $i++;
+                    continue;
                 }
-                if ($c === '/' && ($css[$i + 1] ?? '') === '*') { $this->skipComment($css, $i); continue; }
-                if ($c === '"' || $c === "'") { $quote = $c; $i++; continue; }
-                if ($c === '(') $paren++;
-                elseif ($c === ')') $paren--;
-                elseif ($c === '[') $bracket++;
-                elseif ($c === ']') $bracket--;
-                elseif ($paren === 0 && $bracket === 0) {
-                    if ($c === '{') { $open = $i; break; }
-                    if ($c === ';') { $semi = $i; break; }
-                    if ($c === '}') break;
+                if ($c === '/' && ($css[$i + 1] ?? '') === '*') {
+                    $this->skipComment($css, $i);
+                    continue;
+                }
+                if ($c === '"' || $c === "'") {
+                    $quote = $c;
+                    $i++;
+                    continue;
+                }
+                if ($c === '(') {
+                    $paren++;
+                } elseif ($c === ')') {
+                    $paren--;
+                } elseif ($c === '[') {
+                    $bracket++;
+                } elseif ($c === ']') {
+                    $bracket--;
+                } elseif ($paren === 0 && $bracket === 0) {
+                    if ($c === '{') {
+                        $open = $i;
+                        break;
+                    }
+                    if ($c === ';') {
+                        $semi = $i;
+                        break;
+                    }
+                    if ($c === '}') {
+                        break;
+                    }
                 }
                 $i++;
             }
@@ -50,25 +82,48 @@ final class CssParser
                     continue;
                 }
                 $tail = substr($css, $start);
-                if (trim($tail) !== '') $out[] = ['header' => '', 'body' => null, 'raw' => $tail];
+                if (trim($tail) !== '') {
+                    $out[] = ['header' => '', 'body' => null, 'raw' => $tail];
+                }
                 break;
             }
             $header = trim(substr($css, $start, $open - $start));
-            $i = $open + 1; $bodyStart = $i; $depth = 1; $quote = null;
+            $i = $open + 1;
+            $bodyStart = $i;
+            $depth = 1;
+            $quote = null;
             while ($i < $n && $depth > 0) {
                 $c = $css[$i];
                 if ($quote !== null) {
-                    if ($c === '\\\\') { $i += 2; continue; }
-                    if ($c === $quote) $quote = null;
-                    $i++; continue;
+                    if ($c === '\\\\') {
+                        $i += 2;
+                        continue;
+                    }
+                    if ($c === $quote) {
+                        $quote = null;
+                    }
+                    $i++;
+                    continue;
                 }
-                if ($c === '/' && ($css[$i + 1] ?? '') === '*') { $this->skipComment($css, $i); continue; }
-                if ($c === '"' || $c === "'") { $quote = $c; $i++; continue; }
-                if ($c === '{') $depth++;
-                elseif ($c === '}') $depth--;
+                if ($c === '/' && ($css[$i + 1] ?? '') === '*') {
+                    $this->skipComment($css, $i);
+                    continue;
+                }
+                if ($c === '"' || $c === "'") {
+                    $quote = $c;
+                    $i++;
+                    continue;
+                }
+                if ($c === '{') {
+                    $depth++;
+                } elseif ($c === '}') {
+                    $depth--;
+                }
                 $i++;
             }
-            if ($depth !== 0) throw new RuntimeException("Unclosed CSS block: {$header}");
+            if ($depth !== 0) {
+                throw new RuntimeException("Unclosed CSS block: {$header}");
+            }
             $body = substr($css, $bodyStart, $i - $bodyStart - 1);
             $out[] = ['header' => $header, 'body' => $body, 'raw' => substr($css, $start, $i - $start)];
         }
@@ -79,8 +134,14 @@ final class CssParser
     {
         $n = strlen($css);
         while ($i < $n) {
-            if (ctype_space($css[$i])) { $i++; continue; }
-            if ($css[$i] === '/' && ($css[$i + 1] ?? '') === '*') { $this->skipComment($css, $i); continue; }
+            if (ctype_space($css[$i])) {
+                $i++;
+                continue;
+            }
+            if ($css[$i] === '/' && ($css[$i + 1] ?? '') === '*') {
+                $this->skipComment($css, $i);
+                continue;
+            }
             break;
         }
     }
@@ -88,7 +149,9 @@ final class CssParser
     private function skipComment(string $css, int &$i): void
     {
         $end = strpos($css, '*/', $i + 2);
-        if ($end === false) throw new RuntimeException('Unclosed CSS comment.');
+        if ($end === false) {
+            throw new RuntimeException('Unclosed CSS comment.');
+        }
         $i = $end + 2;
     }
 }
